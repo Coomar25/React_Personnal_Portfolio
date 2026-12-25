@@ -1,136 +1,96 @@
-header{
-    height: 100vh;
-    padding-top: 2rem;
-    overflow: hidden;
-    margin-bottom: 5rem;
-}
-
-.header__container{
-    text-align: center;
-    height: 100%;
+.hero{
     position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: 6rem 3rem;
+    overflow: hidden;
 }
 
+.hero h1{
+    font-size: clamp(3.2rem, 8.6vw, 8.5rem);
+    line-height: 0.86;
+    margin-left: -0.04em;
+}
 
+.hero__hello{
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+}
 
-/* ============= CTA ================= */
-
+.hero__role{
+    margin-top: 1.25rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
 
 .cta{
-    margin-top: 2.5rem;
     display: flex;
-    gap: 1rem;
-    justify-content: center;
-    
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
 }
-/* ============= HeaderSocial ================= */
 
 .header__socials{
-    
     display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    position: absolute;
-    top: 50%;
-    left: 90%;
-    font-size: 2rem;
-    /* position: fixed; */
-}
-
-/* ============= me ================= */
-
-.me{
-    background: linear-gradient( var(--color-primary), transparent );
-    width: 22rem;
-    height: 30rem;
-    position: absolute;
-    left: calc(50% - 11rem);  
-    /* OR left: 50%;
-    transform: translateX(-50%); */
-    margin-top: 10px;
-    /* bad practise border-top-right-radius: 40%;
-    border-top-left-radius: 40%; */
-    border-radius: 12rem 12rem 0 0;
-    overflow: hidden;
-    padding: -1rem 1.5rem 1.5rem 1.5rem;
-}
-
-
-/* ============= me ================= */
-.scroll__down{
-    position: absolute;
-    top: 70%;
-    left: 0%;
-    transform: rotate(-90deg);
+    gap: 0.25rem;
+    margin: 1.5rem 0 0 -11px;
     font-size: 1.4rem;
-    font-weight: 500;
-    font-family: 'Nuninto';
-    letter-spacing: 1px;
 }
 
-
-/* ==============Media query for medium devices ===========   */
-
-@media screen and (max-width:1024px) {
-
-    header{
-        height: 100vh;
-    }
-    .header__socials{
-        
-        top: 38%;
-    }
-
-    .scroll__down{
-        top: 50%;
-    }
+.header__socials a{
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    transition: transform var(--transition);
 }
 
-@media screen and (max-width:600px) {
-   
- 
+.header__socials a:hover{
+    transform: translateY(-4px);
+}
 
-    header{
-        height:100vh;
-        padding-top: 4rem;
-       
-    }
-    
-    .header__socials{
-        top:0%;
-        font-size: 1.5rem;
+.hero__fallback{
+    display: none;
+    position: absolute;
+    z-index: -1;
+    right: 8%;
+    bottom: -4%;
+    height: 92%;
+}
+
+[data-scene='off'] .hero__fallback{
+    display: block;
+}
+
+@media (max-aspect-ratio: 85/100){
+    .hero{
+        align-items: flex-start;
+        padding-top: 5.5rem;
     }
 
-    .scroll__down{
-     display: none;
+    .hero h1{
+        font-size: clamp(3rem, 16vw, 7rem);
     }
 
-    .me{
+    .hero__hello, .hero__role{
+        font-size: 1.15rem;
+        margin-block: 0.4rem;
+    }
+
+    .cta{
         margin-top: 1rem;
-        padding-top: -1rem;
     }
-}
 
-@media screen and (max-width:450px) {
-   
-    
-
-    header{
-        height:100vh;
-        padding-top: 0rem;
-    }
-    
     .header__socials{
-        top:0%;
-        font-size: 1.5rem;
+        flex-direction: column;
+        position: absolute;
+        left: var(--gutter);
+        bottom: 1rem;
     }
 
-    .scroll__down{
-     display: none;
-    }
-
-    .me{
-        margin-top: 1rem;
-        padding-top: 0px;
+    .hero__fallback{
+        height: 58%;
     }
 }

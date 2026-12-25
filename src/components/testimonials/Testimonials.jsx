@@ -1,22 +1,7 @@
 import React from 'react'
 import './testimonials.css'
-import AVTR1 from '../../assets/avatar1.jpg'
-import AVTR2 from '../../assets/avatar2.jpg'
-
-
-
-// import Swiper core and required modules
-import { Pagination, Navigation } from 'swiper';
-
-import { Swiper, SwiperSlide } from 'swiper/react';
-
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
-
-
-
+import AVTR1 from '../../assets/avatar1-small.webp'
+import AVTR2 from '../../assets/avatar2-small.webp'
 
 const data = [
     {
@@ -51,41 +36,30 @@ const data = [
 
 ]
 
+// Blank lines in a review start a new paragraph.
+const paragraphs = (review) => review.trim().split(/\n\s*\n/);
+
 const Testimonials = () => {
     return (
-        <section id='#testimonial'>
+        <section id='testimonials'>
+            <div className="container">
+                <h2 className="page__title">Testimonials</h2>
+                <p className="page__intro">Words from people I have worked with, and a few of my own.</p>
 
-            <h5>Review For Client</h5>
-            <h2>Testimonials</h2>
-
-            <Swiper className="container testimonials__container"
-                // install Swiper modules
-                modules={[Pagination, Navigation]}
-                spaceBetween={40}
-                slidesPerView={1}
-                pagination={{ clickable: true }}
-                autoplay={{
-                    delay: 2000,
-                    disableOnInteraction: false // autoplay continues even when user interacts with swiper
-                }} // add autoplay parameter
-            >
-                {
-                    data.map(({ avatar, name, position, review }) => {
-                        return (
-                            <SwiperSlide className="testimonials">
-                                <div className="client__avatar">
-                                    <img src={avatar} alt="" />
-                                </div>
-                                <h4 className="client__name">{name}</h4>
-                                <h5 className="client__name">{position}</h5>
-                                <small className="client_review">{review}</small>
-                            </SwiperSlide>
-                        )
-                    })
-                }
-
-            </Swiper>
-
+                <div className="testimonials__container">
+                    {data.map(({ avatar, name, position, review }) => (
+                        <figure key={name} className="testimonial">
+                            <blockquote>
+                                {paragraphs(review).map((text) => <p key={text}>{text}</p>)}
+                            </blockquote>
+                            <figcaption>
+                                <img src={avatar} width="72" height="72" alt="" />
+                                <span><strong>{name}</strong>{position}</span>
+                            </figcaption>
+                        </figure>
+                    ))}
+                </div>
+            </div>
         </section>
     )
 }

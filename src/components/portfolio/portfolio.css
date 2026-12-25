@@ -1,62 +1,85 @@
+.portfolio__status{
+    margin-top: 3rem;
+    font-size: 1.2rem;
+}
+
 .portfolio__container{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  
+    gap: 1.25rem;
+    margin-top: clamp(3rem, 14vh, 8rem);
 }
 
-.portfolioSection{
-    height: 100vh;
-
+.portfolio__status:not(:empty) + .portfolio__container{
+    margin-top: 0;
 }
 
-.portfolio_item{
-    background: var(--color-bg-varient);
-    padding: 1.4rem;
-    border-radius: 1.8rem;
-    border: 1px solid transparent;
-    transition: var(--transotion);
-}
-
-.portfolio_item:hover{
-    border-color: var(--color-primary-varient);
-    background: transparent;
-}
-
-.portfolio_item-image{
-    border-radius: 1.4rem;
-    overflow: hidden;
-}
-
-.portfolio_item h3{
-    margin: 1.3rem 0 ;
-    font-size: 0.9rem;
-}
-
-.newcta{
+.portfolio__item{
     display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 1rem;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.6rem;
+    background: var(--panel);
+    color: var(--panel-ink);
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
+.portfolio__item:hover{
+    transform: translate(-6px, -6px);
+    box-shadow: 10px 10px 0 #b5141c;
+}
 
+/* The latest project leads */
+.portfolio__item:first-child{
+    grid-column: span 2;
+    background: #b5141c;
+    color: #fff;
+}
 
-@media screen and (max-width:1024px) {
+.portfolio__item:first-child:hover{
+    box-shadow: 10px 10px 0 #1c0709;
+}
 
+.portfolio__item h3{
+    font-size: 1.45rem;
+    overflow-wrap: anywhere;
+}
+
+.portfolio__item:first-child h3{
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+}
+
+.portfolio__meta{
+    color: var(--panel-soft);
+}
+
+.portfolio__item:first-child .portfolio__meta{
+    color: #ffe1cd;
+}
+
+.portfolio__links{
+    display: flex;
+    gap: 1.5rem;
+    margin-top: auto;
+    font-weight: 600;
+}
+
+.portfolio__links a{
+    line-height: 44px;
+}
+
+@media (max-width: 960px){
     .portfolio__container{
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem;
-        margin-bottom: 3rem;
+        grid-template-columns: 1fr 1fr;
     }
-    
 }
 
-@media screen and (max-width:600px){
+@media (max-width: 600px){
     .portfolio__container{
         grid-template-columns: 1fr;
-        gap: 1rem;
     }
 
-    
+    .portfolio__item:first-child{
+        grid-column: auto;
+    }
 }

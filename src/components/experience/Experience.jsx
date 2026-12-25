@@ -1,141 +1,31 @@
 import React from 'react'
 import './experience.css'
-import { BsFillPatchCheckFill } from 'react-icons/bs'
+import { frontendSkills, backendSkills } from '../../data/site'
 
+const groups = [
+    { title: 'Frontend Development', skills: frontendSkills },
+    { title: 'Backend Development', skills: backendSkills },
+];
+
+// The prayer flags on the first screen are drawn by the 3D scene.
+// These lists carry the same skills as text.
 const Experience = () => {
     return (
         <section id='experience'>
-            <h5>What skills I Have</h5>
-            <h2>My Experience</h2>
+            <div className="container experience__sky">
+                <h2 className="page__title">My Experience</h2>
+                <p className="page__intro">What skills I have</p>
+            </div>
 
-            <div className="container experience_container">
-                <div className="experience__frontend">
-
-                    <h3>Frontend Development</h3>
-                    <div className="experience__content">
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>HTML</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-
-                        </article>
-
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>CSS</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>JavaScript</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>Bootstrap</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>Tailwind</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>React Js</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>Material UI</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-
+            <div className="container experience__container">
+                {groups.map(({ title, skills }) => (
+                    <div key={title}>
+                        <h3>{title}</h3>
+                        <ul>
+                            {skills.map((skill) => <li key={skill}>{skill}</li>)}
+                        </ul>
                     </div>
-
-                </div>
-
-                <div className="experience__backend">
-                    <h3>Backend Development</h3>
-                    <div className="experience__content">
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>PHP</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-
-                        </article>
-
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>Laravel</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>C#</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>MySql</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>JAVA</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>Laravel API Server</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>Postman</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                        <article className="expereience__details">
-                            <BsFillPatchCheckFill />
-                            <div>
-                                <h4>Node Js</h4>
-                                <small className='text-light'>Experience</small>
-                            </div>
-                        </article>
-                    </div>
-
-                </div>
+                ))}
             </div>
         </section>
     )

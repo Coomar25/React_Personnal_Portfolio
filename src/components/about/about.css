@@ -1,113 +1,71 @@
-
-
-.about_container{
+.about__container{
     display: grid;
-    grid-template-columns: 35% 50%;
-    gap: 15%;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
 }
 
-.about_me{
+.about__quote{
+    margin-top: 1.5rem;
+    font: 500 clamp(1.3rem, 2.2vw, 1.7rem)/1.35 var(--display);
+}
+
+.about__facts{
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 2.25rem;
+    padding-block: 1.1rem;
+    border-block: 2px solid var(--ink);
+}
+
+.about__facts dt{
+    color: var(--ink-soft);
+}
+
+.about__facts dd{
+    font-weight: 600;
+}
+
+.about__content h3{
+    font-size: 1.9rem;
+}
+
+.about__content h3 + p{
+    max-width: 34rem;
+    margin-block: 0.5rem 1.75rem;
+}
+
+.about__photo{
+    perspective: 900px;
+}
+
+.about__photo img{
     width: 100%;
-    aspect-ratio: 1/1;
-    border-radius: 2rem;
-    background: linear-gradient(45deg, transparent, var(--color-primary),transparent);
-    display: grid;
-    place-items: center;
-    
+    height: auto;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -9deg));
+    box-shadow: 22px 26px 0 #b5141c;
+    transition: transform 300ms ease-out;
 }
 
- .about_me_image{
-    border-radius: 2rem;
-    overflow: hidden;
-}
-
-.about_me_image:hover{
-    transform: rotate(20deg);
-    transition: var(--transition);
-    scroll-behavior: smooth;
-}
-
-
-.about_cards{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 3rem;
-    gap: 1.5rem;
-}
-
-.about_card{
-    background: var(--color-bg-varient);
-    border: 1px solid transparent;
-    border-radius: 1rem;
-    text-align: center;
-    padding: 2rem;
-}
-
-.about_card:hover{
-    background: transparent;
-    border: 1px solid var(--color-primary);
-    transition: var(--transition);
-}
-
-.about_icon{
-
-    color: var(--color-primary);
-    font-size: 2rem;
-
-}
-
-.about_card h5{
-    font-size: 1.2rem;
-}
-
-.about_card small{
-    font-size: 0.8rem;
-}
-
-.about_content p{
-    margin:1.4rem 0 1.5rem;
-    color: antiquewhite;
-}
-
-
-@media screen and (max-width:1024px) {
-
-    .section{
-        height: 50vh;
+@media (max-width: 800px){
+    .about__container{
+        grid-template-columns: 1fr;
     }
 
-
-     .about_container{
-            grid-template-columns: 1fr;
-            gap: 0;
-        }
-
-    .about_me{
-        width: 50%;
-        margin:4rem auto;
+    .about__photo{
+        padding-right: 22px;
     }
-   
-    
 }
 
-
-@media screen and (max-width:550px){
-
-    .section{
-        overflow: hidden;
+@media (max-width: 480px){
+    .about__facts{
+        grid-template-columns: 1fr;
     }
 
- .about_cards{
-    display: grid;
-    grid-template-columns: 1fr;
-    margin: 1rem;
- }
-
- .about_content p{
-    margin: 1rem;
- }
-
- .about_content .btn{
-    margin-left: 1rem;
- }
+    .about__facts div{
+        display: flex;
+        justify-content: space-between;
+    }
 }

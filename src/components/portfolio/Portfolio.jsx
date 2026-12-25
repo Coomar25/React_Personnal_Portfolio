@@ -1,104 +1,59 @@
 import React, { useEffect, useState } from 'react'
 import './portfolio.css'
 import axios from 'axios';
-// import IMG1 from '../../assets/portfolio1.jpg'
-// import IMG2 from '../../assets/portfolio2.jpg'
-// import IMG3 from '../../assets/portfolio3.jpg'
-// import IMG4 from '../../assets/portfolio4.jpg'
-// import IMG5 from '../../assets/portfolio5.png'
-// import IMG6 from '../../assets/portfolio6.jpg'
 
+const GITHUB = 'https://github.com/Coomar25';
 
-// const data = [
-//     {
-//         id: 1,
-//         image: IMG1,
-//         title: "Insert Title here",
-//         github: 'https://github.com',
-//         demo: 'http://www.kumarchaudhary.lovestoblog.com/'
-//     },
+const formatDate = (iso) => new Date(iso).toLocaleDateString('en', { month: 'short', year: 'numeric' });
 
-//     {
-//         id: 2,
-//         image: IMG2,
-//         title: "Insert Title here",
-//         github: 'https://github.com',
-//         demo: '#'
-//     },
-//     {
-//         id: 3,
-//         image: IMG3,
-//         title: "Insert Title here",
-//         github: 'https://github.com',
-//         demo: '#'
-//     },
-//     {
-//         id: 4,
-//         image: IMG4,
-//         title: "Insert Title here",
-//         github: 'https://github.com',
-//         demo: '#'
-//     },
-
-//     {
-//         id: 5,
-//         image: IMG5,
-//         title: "Insert Title here",
-//         github: 'https://github.com',
-//         demo: '#'
-//     }, {
-//         id: 6,
-//         image: IMG6,
-//         title: "Insert Title here",
-//         github: 'https://github.com',
-//         demo: '#'
-//     }
-// ]
-
-
-
-
+// The homepage field is free text on GitHub, so only link real web addresses.
+const isWebAddress = (url) => /^https?:\/\//i.test(url || '');
 
 function Portfolio() {
+    const [repos, setRepos] = useState([]);
+    const [status, setStatus] = useState('loading');
 
-
-    const [data, setData] = useState([]);
     useEffect(() => {
-        async function fetchData() {
-            const response = await axios.get('https://api.github.com/users/Coomar25/repos');
-            setData(response.data);
-        }
-        fetchData();
+        const request = new AbortController();
+        axios.get('https://api.github.com/users/Coomar25/repos?sort=pushed&per_page=100', { signal: request.signal })
+            .then(({ data }) => {
+                setRepos(data);
+                setStatus('ready');
+            })
+            .catch((error) => {
+                if (!axios.isCancel(error)) setStatus('failed');
+            });
+        return () => request.abort();
     }, []);
 
     return (
-        <section className='portfolioSection' id='portfolio'>
+        <section id='portfolio'>
+            <div className="container">
+                <h2 className="page__title">Portfolio</h2>
+                <p className="page__intro">My recent work, loaded live from GitHub.</p>
 
-            <h5>MY Recent Work</h5>
-            <h5>Entire Github Repo Are Fetched From Github API</h5>
-            <h2>Portfolio</h2>
+                <div aria-live="polite">
+                    {status === 'loading' && <p className="portfolio__status">Loading repositories…</p>}
+                    {status === 'failed' && (
+                        <p className="portfolio__status">
+                            GitHub didn't answer just now. <a href={GITHUB}>See the projects on GitHub</a>
+                        </p>
+                    )}
+                </div>
 
-            <div className="container portfolio__container">
-
-                {
-                    data.map(({ id, avatar_url, html_url, description, owner, name, demo }) => {
-                        return (
-                            <article key={id} className="portfolio_item">
-                                <div className="portfolio_item-image">
-                                    <img src={avatar_url} alt="" />
-                                </div>
-                                <h3>{owner.login}</h3>
-                                <h3>{name}</h3>
-                                <p>{description}</p>
-                                <div className="newcta">
-                                    <a href={html_url} className='btn'> Visit Repo</a>
-                                    {/* <a href={demo} className='btn btn-primary' target='_blank'> LiveDemo</a> */}
-                                </div>
-
-                            </article>
-                        )
-                    })
-                }
+                <ul className="portfolio__container">
+                    {repos.map(({ id, name, description, html_url, homepage, language, pushed_at }) => (
+                        <li key={id} className="portfolio__item">
+                            <h3>{name.replace(/[_-]+/g, ' ')}</h3>
+                            {description && <p>{description}</p>}
+                            <p className="portfolio__meta">{[language, `Updated ${formatDate(pushed_at)}`].filter(Boolean).join(', ')}</p>
+                            <div className="portfolio__links">
+                                <a href={html_url} aria-label={`Visit repo: ${name}`}>Visit Repo</a>
+                                {isWebAddress(homepage) && <a href={homepage} aria-label={`Live demo: ${name}`}>Live Demo</a>}
+                            </div>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     )
