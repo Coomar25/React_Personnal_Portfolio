@@ -14,6 +14,75 @@
     margin-left: -0.04em;
 }
 
+/* A stepped shadow gives the letters a solid edge */
+.name{
+    perspective: 700px;
+    text-shadow: 1px 1px #7a0a10, 2px 2px #7a0a10, 3px 3px #7a0a10, 4px 4px #7a0a10, 5px 5px #7a0a10;
+}
+
+.name__word{
+    display: block;
+    white-space: nowrap;
+    transform-style: preserve-3d;
+}
+
+.name__letter,
+.name__letter span{
+    display: inline-block;
+    transform-style: preserve-3d;
+}
+
+.name__letter{
+    transform-origin: 50% 100%;
+    animation: letter-in 900ms calc(350ms + var(--i) * 65ms) cubic-bezier(.2, 1.3, .4, 1) backwards;
+}
+
+.name__letter span{
+    animation: letter-wave 7s calc(2.6s + var(--i) * 90ms) ease-in-out infinite;
+}
+
+@keyframes letter-in{
+    from{ opacity: 0; transform: translateY(0.7em) rotateX(-100deg); }
+}
+
+@keyframes letter-wave{
+    0%, 16%, 100%{ transform: none; }
+    5%{ transform: translateY(-0.16em) rotateY(-28deg); }
+    11%{ transform: translateY(0.03em) rotateY(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .name__letter,
+    .name__letter span{ animation: none; }
+}
+
+.hero__next{
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 1rem;
+    width: max-content;
+    margin-inline: auto;
+    line-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hero__next::after{
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 0.7em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-0.2em) rotate(45deg);
+}
+
+.hero__next:hover{
+    text-decoration: underline;
+}
+
 .hero__hello{
     font-size: 1.35rem;
     margin-bottom: 0.75rem;
@@ -88,6 +157,10 @@
         position: absolute;
         left: var(--gutter);
         bottom: 1rem;
+    }
+
+    .hero__next{
+        margin-right: 0;
     }
 
     .hero__fallback{

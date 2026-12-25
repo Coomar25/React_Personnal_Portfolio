@@ -5,7 +5,7 @@
     min-width: 0;
 }
 
-/* Each page has a tone: a red sky, a pale day sky, or night.
+/* Each page has a tone: a red sky, a pale day sky, night, or black.
    The 3D scene uses the same sky colours (see src/scene/createScene.js). */
 :root{
     --sky-top: #a30f17;
@@ -41,7 +41,8 @@
     color-scheme: light;
 }
 
-:root[data-tone='night']{
+:root[data-tone='night'],
+:root[data-tone='black']{
     --sky-top: #0f0709;
     --sky-horizon: #4c0f13;
     --ink: #fbeedd;
@@ -54,8 +55,16 @@
     --button-ink: #fff;
 }
 
+/* Black, with a glow the red of the Sharingan */
+:root[data-tone='black']{
+    --sky-top: #000;
+    --sky-horizon: #160305;
+    --button: #c8102e;
+}
+
 html{
     background: var(--sky-top);
+    overscroll-behavior-y: none; /* pulling past the edge turns the page instead */
 }
 
 body{

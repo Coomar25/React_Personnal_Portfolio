@@ -1,10 +1,13 @@
 import React from 'react';
 import './footer.css';
 import { BsFacebook, BsInstagram, BsLinkedin } from 'react-icons/bs';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { pages } from '../../data/site';
+import { neighbour } from '../scrollPages';
 
 function Footer() {
+    const next = neighbour(useLocation().pathname, 1);
+
     return (
         <footer className='footer'>
             <div className="container footer__container">
@@ -21,6 +24,7 @@ function Footer() {
                 </div>
 
                 <small className="footer__copyright">&copy; Coo_Mar. All rights reserved.</small>
+                {next && <Link to={next.path} className="footer__next">Keep scrolling for {next.label}</Link>}
             </div>
         </footer>
     );

@@ -9,18 +9,22 @@ import Testimonials from './components/testimonials/Testimonials'
 import Contact from './components/contact/Contact'
 import Footer from './components/footer/Footer'
 import Scene from './scene/Scene'
+import { useScrollPages } from './components/scrollPages'
 import { findPage } from './data/site'
 
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 
 const Site = () => {
-    const { pathname } = useLocation();
+    const { pathname, state } = useLocation();
     const page = findPage(pathname);
+    // Scrolling back up into a page starts at its end.
+    const arriveAtEnd = Boolean(state && state.arriveAt === 'end');
+    useScrollPages();
 
     useLayoutEffect(() => {
         document.documentElement.dataset.tone = page.tone;
-        window.scrollTo({ top: 0, behavior: 'instant' });
-    }, [page]);
+        window.scrollTo({ top: arriveAtEnd ? document.documentElement.scrollHeight : 0, behavior: 'instant' });
+    }, [page, arriveAtEnd]);
 
     useEffect(() => {
         document.title = page.path === '/' ? 'Kumar Chaudhary, web developer' : `${page.label} | Kumar Chaudhary`;

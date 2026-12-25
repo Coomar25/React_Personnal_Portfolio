@@ -110,3 +110,58 @@ void main(){
     fragmentShader: `uniform sampler2D uMap; varying vec2 vUv; varying float vFold;
 void main(){ vec4 c = texture2D(uMap, vUv); if (c.a < .5) discard; gl_FragColor = vec4(c.rgb * (.93 + vFold * .14), 1.); }`,
 };
+
+// A photo given real depth. The helper image holds the depth in red and, in
+// green, how solid the face is. Everything else in the photo is only light, so
+// its black background disappears and the scene shows through.
+export const relief = {
+    vertexShader: `
+uniform sampler2D uDepth; uniform float uRelief; varying vec2 vUv;
+void main(){
+  vUv = uv; vec3 p = position;
+  p.z += (texture2D(uDepth, uv).r - .5) * uRelief;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
+}`,
+    fragmentShader: `
+uniform sampler2D uPhoto, uDepth; uniform float uOpacity; varying vec2 vUv;
+void main(){ gl_FragColor = vec4(texture2D(uPhoto, vUv).rgb, texture2D(uDepth, vUv).g) * uOpacity; }`,
+};
+
+// The red of the eye: a glowing iris with fine fibres and a dark rim.
+export const iris = {
+    vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `
+varying vec2 vP;
+${noise}
+void main(){
+  float r = length(vP), a = atan(vP.y, vP.x);
+  float fibre = noise(vec3(cos(a) * 26., sin(a) * 26., r * 3.));
+  vec3 c = mix(vec3(.93, .08, .1), vec3(.5, .01, .04), smoothstep(.25, 1., r));
+  c *= .82 + fibre * .32;
+  c += vec3(.35, .08, .05) * smoothstep(.3, .0, abs(r - .42)) * .5;
+  gl_FragColor = vec4(c, 1.);
+}`,
+};
+
+export const halo = {
+    vertexShader: iris.vertexShader,
+    fragmentShader: `uniform float uOpacity; varying vec2 vP; void main(){ float g = max(0., 1. - length(vP) / 2.); gl_FragColor = vec4(vec3(.8, .04, .07) * g * g * .75 * uOpacity, 1.); }`,
+};
+
+// Drops drifting up through the dark
+export const drops = {
+    vertexShader: `
+attribute vec4 iSeed; uniform float uTime; varying vec3 vN; varying float vFade;
+void main(){
+  float t = fract(iSeed.x + uTime * (.012 + iSeed.y * .02));
+  vec3 c = vec3((iSeed.z - .5) * 2.6 + sin(uTime * .5 + iSeed.x * 20.) * .03, t * 2.4 - 1.2, (iSeed.y - .4) * 1.4);
+  vN = normalize(normalMatrix * normal); vFade = smoothstep(0., .15, t) * smoothstep(1., .8, t);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(c + position * (.004 + iSeed.w * iSeed.w * .016), 1.);
+}`,
+    fragmentShader: `
+uniform float uOpacity; varying vec3 vN; varying float vFade;
+void main(){
+  float rim = pow(1. - abs(vN.z), 2.2), glint = pow(max(dot(vN, normalize(vec3(.5, .6, .6))), 0.), 24.);
+  gl_FragColor = vec4((vec3(.62, .5, .5) * rim + glint) * vFade * uOpacity, 1.);
+}`,
+};

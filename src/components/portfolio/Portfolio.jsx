@@ -9,14 +9,19 @@ const formatDate = (iso) => new Date(iso).toLocaleDateString('en', { month: 'sho
 // The homepage field is free text on GitHub, so only link real web addresses.
 const isWebAddress = (url) => /^https?:\/\//i.test(url || '');
 
+// Kept between visits, so scrolling back to this page finds it at full height.
+let loadedRepos = null;
+
 function Portfolio() {
-    const [repos, setRepos] = useState([]);
-    const [status, setStatus] = useState('loading');
+    const [repos, setRepos] = useState(loadedRepos || []);
+    const [status, setStatus] = useState(loadedRepos ? 'ready' : 'loading');
 
     useEffect(() => {
+        if (loadedRepos) return undefined;
         const request = new AbortController();
         axios.get('https://api.github.com/users/Coomar25/repos?sort=pushed&per_page=100', { signal: request.signal })
             .then(({ data }) => {
+                loadedRepos = data;
                 setRepos(data);
                 setStatus('ready');
             })
