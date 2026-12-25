@@ -48,7 +48,12 @@
 }
 
 .footer__copyright{
-    flex-basis: 100%;
+    margin-right: auto;
     font-size: 0.95rem;
     color: #d9bfae;
+}
+
+.footer__next{
+    font-weight: 600;
+    line-height: 44px;
 }

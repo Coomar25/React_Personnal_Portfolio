@@ -29,14 +29,16 @@ const Scene = ({ pathname }) => {
         if (scene.current) scene.current.setPage(pathname);
     }, [pathname]);
 
-    // Quiet the backdrop once someone scrolls into the text.
+    // Quiet the backdrop once someone scrolls into the text. On About the
+    // island is part of the page, so it stays clear.
+    const quiet = pathname.replace(/\/+$/, '') !== '/about';
     const veil = useRef(null);
     useEffect(() => {
-        const update = () => { veil.current.style.opacity = Math.min(0.86, window.scrollY / 500); };
+        const update = () => { veil.current.style.opacity = quiet ? Math.min(0.86, window.scrollY / 500) : 0; };
         update();
         window.addEventListener('scroll', update, { passive: true });
         return () => window.removeEventListener('scroll', update);
-    }, [pathname]);
+    }, [pathname, quiet]);
 
     return (
         <div className="scene" aria-hidden="true">

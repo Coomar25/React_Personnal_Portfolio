@@ -56,6 +56,7 @@
 
 html{
     background: var(--sky-top);
+    overscroll-behavior-y: none; /* pulling past the edge turns the page instead */
 }
 
 body{
