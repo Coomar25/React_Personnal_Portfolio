@@ -2,7 +2,7 @@ import React from 'react'
 import './header.css'
 import CTA from './CTA'
 import HeaderSocial from './HeaderSocial'
-import portrait from '../../assets/portrait-cutout.webp'
+import portrait from '../../assets/portrait-suit.webp'
 
 const Header = () => {
     return (

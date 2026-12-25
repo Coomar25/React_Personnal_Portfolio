@@ -1,6 +1,7 @@
 import React, { useRef } from 'react'
 import './about.css'
-import ME from '../../assets/portrait-about.webp'
+import SHADES from '../../assets/portrait-shades.webp'
+import BENCH from '../../assets/portrait-about.webp'
 import { Link } from 'react-router-dom'
 
 const About = () => {
@@ -45,7 +46,10 @@ const About = () => {
                 </div>
 
                 <div className="about__photo" onPointerMove={tilt} onPointerLeave={settle}>
-                    <img ref={photo} src={ME} width="1032" height="1200" alt="Kumar Chaudhary sitting on a green bench in front of a field" />
+                    <div className="about__stack" ref={photo}>
+                        <img className="about__shades" src={SHADES} width="1023" height="1420" alt="Kumar Chaudhary in round sunglasses, looking down" />
+                        <img className="about__bench" src={BENCH} width="1032" height="1200" alt="Kumar Chaudhary sitting on a green bench in front of a field" />
+                    </div>
                 </div>
             </div>
         </section>

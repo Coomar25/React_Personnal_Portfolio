@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as shaders from './shaders';
 import { findPage, frontendSkills, backendSkills } from '../data/site';
-import portraitUrl from '../assets/portrait-cutout.webp';
+import portraitUrl from '../assets/portrait-suit.webp';
 
 // Colours are written straight to the screen, so the CSS and the scene match.
 THREE.ColorManagement.enabled = false;
@@ -18,7 +18,7 @@ const SHOTS = {
     '/': { pos: [0, 3, 14], look: [0, 5.2, -30], moon: [0.42, 0.32, 0.36], narrowLook: [0, 9.5, -30], narrowMoon: [0.2, -0.05, 0.28], crows: [18, 5.5, 0.3] },
     '/about': { pos: [-22, 6, 4], look: [-30, 10, -50], moon: [0.72, 0.5, 0.17], narrowMoon: [0.72, 0.62, 0.12], crows: [30, 8, 0.45] },
     '/experience': { pos: [8, 9, 0], look: [12, 14.5, -50], moon: [0.6, 0.62, 0.12], narrowMoon: [0.72, 0.66, 0.1], crows: [34, 9, 0.45] },
-    '/services': { pos: [26, 5, -4], look: [16, 11, -60], moon: [0.62, 0.42, 0.3], narrowMoon: [0.72, 0.28, 0.14], crows: [30, 8, 0.5] },
+    '/services': { pos: [26, 5, -4], look: [16, 11, -60], moon: [0.5, 0.3, 0.32], narrowMoon: [0.36, 0.08, 0.28], crows: [30, 8, 0.5] },
     '/portfolio': { pos: [34, 7, 6], look: [44, 12, -50], moon: [0.74, 0.56, 0.13], narrowMoon: [0.72, 0.32, 0.12], crows: [30, 8, 0.45] },
     '/testimonials': { pos: [-36, 6, -2], look: [-30, 12, -60], moon: [0.5, 0.35, 0.4], narrowMoon: [0.72, 0.28, 0.14], crows: [30, 9, 0.5] },
     '/contact': { pos: [-2, 13, -12], look: [2, 16, -80], moon: [0.66, 0.5, 0.2], narrowMoon: [0.6, 0.56, 0.15], crows: [28, 8, 0.45] },
@@ -147,16 +147,12 @@ export default function createScene(canvas, { still, onReady }) {
     burst.renderOrder = 9;
     burst.visible = false;
 
-    // The portrait and the name behind it only exist on the home page.
+    // The portrait only exists on the home page.
     const home = new THREE.Group();
     scene.add(home);
     const portrait = new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), own(new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.02 })));
     portrait.visible = false;
     home.add(portrait);
-    const sign = new THREE.Mesh(own(new THREE.PlaneGeometry(1, 1)), own(new THREE.MeshBasicMaterial({ color: '#6a0710', transparent: true, opacity: 0.4, depthWrite: false })));
-    sign.visible = false;
-    sign.renderOrder = -2;
-    home.add(sign);
 
     const flags = new THREE.Group();
     scene.add(flags);
@@ -195,17 +191,11 @@ export default function createScene(canvas, { still, onReady }) {
         const depth = 10, h = halfHeight(depth);
         const image = portrait.material.map && portrait.material.map.image;
         if (image) {
-            const tall = isNarrow() ? 1.12 : 1.86;
+            const tall = isNarrow() ? 1.12 : 1.78;
             const scale = tall * h;
             portrait.scale.set(scale * (image.width / image.height), scale, 1);
             locate(portrait.position, p, isNarrow() ? 0.2 : 0.44, -1.1 + tall / 2, depth);
             portrait.quaternion.copy(p.quat);
-        }
-        if (sign.material.map) {
-            const d = 60, w = halfHeight(d) * 2 * base.aspect * 0.92;
-            sign.scale.set(w, w * 0.25, 1);
-            locate(sign.position, p, 0, 0.46, d);
-            sign.quaternion.copy(p.quat);
         }
     };
 
@@ -271,7 +261,6 @@ export default function createScene(canvas, { still, onReady }) {
         flock.material.uniforms.uSize.value = now.crows.z * (isNarrow() ? 0.55 : 1);
 
         const moving = progress < 1;
-        sign.visible = Boolean(sign.material.map) && !isNarrow();
         home.visible = path === '/' || (moving && from.path === '/');
         flags.visible = path === '/experience' || (moving && from.path === '/experience');
         // Flags belong to the page, so they scroll away with it.
@@ -352,8 +341,7 @@ export default function createScene(canvas, { still, onReady }) {
         onReady();
     }, undefined, onReady);
 
-    const devanagari = 'कुमार चौधरी';
-    Promise.all([document.fonts.load('700 40px Eczar', 'HTML'), document.fonts.load('700 40px Eczar', devanagari)])
+    document.fonts.load('700 40px Eczar', 'HTML')
         .catch(() => { })
         .then(() => {
             if (disposed) return;
@@ -367,16 +355,6 @@ export default function createScene(canvas, { still, onReady }) {
                 flagMeshes.push(mesh);
                 flags.add(mesh);
             });
-            sign.material.map = own(canvasTexture(2048, 512, (c) => {
-                c.fillStyle = '#fff';
-                c.textAlign = 'center';
-                c.textBaseline = 'middle';
-                let size = 440;
-                do { c.font = `700 ${--size}px Eczar, serif`; } while (c.measureText(devanagari).width > 1960);
-                c.fillText(devanagari, 1024, 280);
-            }));
-            sign.material.needsUpdate = true;
-            placeHome();
             placeFlags();
             redraw();
         });
