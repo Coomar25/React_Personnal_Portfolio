@@ -1,26 +1,37 @@
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import './contact.css';
 import { MdAttachEmail } from 'react-icons/md';
 import { BsMessenger } from 'react-icons/bs';
 import { BsLinkedin } from 'react-icons/bs';
 import { ImWhatsapp } from 'react-icons/im';
-import emailjs from 'emailjs-com';
 import Footer from '../footer/Footer';
 
 const Contact = () => {
-    const form = useRef();
-    const sendEmail = (e) => {
-        e.preventDefault();
+    const [sending, setSending] = useState(false);
 
-        emailjs.sendForm('service_q20rvb8', 'template_wrc1mxg', form.current, 'VBlTHCwqx49MBIist')
-            .then((result) => {
-                console.log(result.text);
-                alert("Message has been sent successfully. Thank You For Contacting Me");
-            })
-            .catch((error) => {
-                console.log(error.text);
+    const sendEmail = async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        setSending(true);
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(form))),
             });
-        e.target.reset();
+            // A host without the Worker can answer with the site's own HTML page, so check the body too.
+            const result = await response.json().catch(() => ({}));
+            if (!result.ok) throw new Error(result.error || 'The message could not be sent.');
+
+            form.reset();
+            alert("Message has been sent successfully. Thank You For Contacting Me");
+        } catch (error) {
+            console.error(error);
+            alert(`${error.message} You can also email me at kumarbhetwal25@gmail.com.`);
+        } finally {
+            setSending(false);
+        }
     };
 
     return (
@@ -59,11 +70,11 @@ const Contact = () => {
                     </article>
                 </div>
 
-                <form ref={form} onSubmit={sendEmail}>
+                <form onSubmit={sendEmail}>
                     <input type="text" name='from_name' placeholder='Your Full Name' required />
                     <input type="email" name='email' placeholder='Enter your Email Address' required />
                     <textarea name="message" id="message" cols="30" rows="10" placeholder='Enter Your Message' required></textarea>
-                    <button type='submit' className='btn btn-primary'>Submit</button>
+                    <button type='submit' className='btn btn-primary' disabled={sending}>Submit</button>
                 </form>
             </div>
 
