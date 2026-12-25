@@ -64,3 +64,10 @@ test('reports a failed send', async () => {
     const env = { EMAIL: { send: async () => { throw new Error('down'); } } };
     assert.equal((await submit(valid, { env })).status, 502);
 });
+
+test('refuses a declared oversized body before reading it', async () => {
+    const headers = { 'Content-Type': 'application/json', 'Content-Length': '40000' };
+    const { status, sent } = await submit(valid, { headers });
+    assert.equal(status, 413);
+    assert.equal(sent.length, 0);
+});

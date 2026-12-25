@@ -28,6 +28,11 @@ const handler = {
             return reply(415, { error: 'Send the message as JSON.' });
         }
 
+        // Turn away large uploads before reading them. The check below covers requests without a length.
+        if (Number(request.headers.get('Content-Length')) > MAX_BODY_BYTES) {
+            return reply(413, { error: 'That message is too long.' });
+        }
+
         const visitor = request.headers.get('CF-Connecting-IP') ?? 'unknown';
         const { success } = await env.RATE_LIMITER.limit({ key: visitor });
         if (!success) return reply(429, { error: 'Too many messages. Please try again in a minute.' });
