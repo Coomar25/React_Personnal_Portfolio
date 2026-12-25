@@ -30,7 +30,7 @@ const Scene = ({ pathname }) => {
     }, [pathname]);
 
     // Quiet the backdrop once someone scrolls into the text. On About the
-    // island is part of the page, so it stays clear.
+    // portrait is part of the page, so it stays clear.
     const quiet = pathname.replace(/\/+$/, '') !== '/about';
     const veil = useRef(null);
     useEffect(() => {

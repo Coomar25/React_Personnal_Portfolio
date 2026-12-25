@@ -1,5 +1,6 @@
 import React from 'react'
 import './about.css'
+import PORTRAIT from '../../assets/portrait-about.webp'
 import { Link } from 'react-router-dom'
 
 const About = () => {
@@ -30,8 +31,10 @@ const About = () => {
                     <Link to='/experience' className='btn btn-primary'>Learn More</Link>
                 </div>
 
-                {/* The 3D scene draws the floating island over this space */}
-                <div className="about__stage" data-stage="island" role="img" aria-label="A floating island with a developer's desk and laptop, a pagoda, a golden tree and prayer flags" />
+                {/* The 3D scene draws the portrait over this space. The image shows only when it can't run. */}
+                <div className="about__stage" data-stage="itachi" role="img" aria-label="Kumar Chaudhary's face half in shadow, in front of a turning red and black Mangekyo Sharingan">
+                    <img src={PORTRAIT} alt="" />
+                </div>
             </div>
         </section>
     )

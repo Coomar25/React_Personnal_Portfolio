@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as shaders from './shaders';
 import { findPage, frontendSkills, backendSkills } from '../data/site';
-import buildIsland from './buildIsland';
+import buildItachi from './buildItachi';
 import portraitUrl from '../assets/portrait-suit.webp';
 
 // Colours are written straight to the screen, so the CSS and the scene match.
@@ -11,13 +11,14 @@ const TONES = {
     red: { top: '#a30f17', horizon: '#dd3a26', rock: '#1c0709', lit: '#8f1c1c', fog: '#cf2f22', moon: '#f7e8d1', moonShade: '#d9a184', crow: '#1c0709' },
     day: { top: '#ecdfca', horizon: '#f8f0e2', rock: '#c0ad97', lit: '#fffaf0', fog: '#f3e9d8', moon: '#d3202a', moonShade: '#9c0f18', crow: '#1c0709' },
     night: { top: '#0f0709', horizon: '#4c0f13', rock: '#080304', lit: '#5a1a1c', fog: '#38090d', moon: '#d9262c', moonShade: '#6d0b11', crow: '#050203' },
+    black: { top: '#000000', horizon: '#160305', rock: '#040102', lit: '#2c070b', fog: '#120204', moon: '#c8102e', moonShade: '#4d0510', crow: '#050102' },
 };
 
 // Where the camera stands on each page, and where the moon sits on screen
 // (x and y run from -1 to 1, size is a share of the shorter screen edge).
 const SHOTS = {
     '/': { pos: [0, 3, 14], look: [0, 5.2, -30], moon: [0.42, 0.32, 0.36], narrowLook: [0, 9.5, -30], narrowMoon: [0.2, -0.05, 0.28], crows: [18, 5.5, 0.3] },
-    '/about': { pos: [-22, 6, 4], look: [-30, 10, -50], moon: [0.52, 0.34, 0.27], narrowMoon: [0.72, 0.62, 0.12], crows: [30, 8, 0.45] },
+    '/about': { pos: [-22, 6, 4], look: [-30, 10, -50], moon: [0.4, 0.2, 0], narrowMoon: [0.4, 0.2, 0], crows: [30, 8, 0.45] },
     '/experience': { pos: [8, 9, 0], look: [12, 14.5, -50], moon: [0.6, 0.62, 0.12], narrowMoon: [0.72, 0.66, 0.1], crows: [34, 9, 0.45] },
     '/services': { pos: [26, 5, -4], look: [16, 11, -60], moon: [0.5, 0.3, 0.32], narrowMoon: [0.36, 0.08, 0.28], crows: [30, 8, 0.5] },
     '/portfolio': { pos: [34, 7, 6], look: [44, 12, -50], moon: [0.74, 0.56, 0.13], narrowMoon: [0.72, 0.32, 0.12], crows: [30, 8, 0.45] },
@@ -27,7 +28,6 @@ const SHOTS = {
 
 const FLAG_COLOURS = [['#2f62b5', '#fff'], ['#f4ede0', '#1c0709'], ['#cf2027', '#fff'], ['#2c7d4b', '#fff'], ['#f0bd2d', '#1c0709']];
 const UP = new THREE.Vector3(0, 1, 0);
-const TILT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.38); // look down on the island
 
 const makeRandom = (seed) => () => {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -156,26 +156,24 @@ export default function createScene(canvas, { still, onReady }) {
     portrait.visible = false;
     home.add(portrait);
 
-    renderer.shadowMap.enabled = true;
-    const island = buildIsland(own);
-    scene.add(island.group);
-    // Where the About page leaves room for the island, in screen units.
+    const itachi = buildItachi(own, () => redraw());
+    scene.add(itachi.group);
+    // Where the About page leaves room for the portrait, in screen units.
     const stage = { x: 0, y: 0, size: 0 };
-    const placeIsland = () => {
-        const element = path === '/about' && document.querySelector('[data-stage="island"]');
+    const placeItachi = (arrival) => {
+        const element = path === '/about' && document.querySelector('[data-stage="itachi"]');
         if (element) {
             const box = element.getBoundingClientRect();
             stage.x = ((box.left + box.width / 2) / width) * 2 - 1;
             stage.y = 1 - ((box.top + box.height / 2) / height) * 2;
-            stage.size = (Math.min(box.width, box.height) / height) * 2;
-            stage.y += stage.size * 0.06; // the rock hangs lower than the roof rises
+            stage.size = Math.min(box.width * 0.96, box.height) / height;
         }
         const p = pose('/about');
         const depth = 14;
-        locate(island.group.position, p, stage.x, stage.y, depth);
-        island.group.quaternion.copy(p.quat).multiply(TILT);
-        island.setScale(Math.max(0.01, (stage.size * halfHeight(depth)) / 6));
-        island.update(time.value, sway);
+        locate(itachi.group.position, p, stage.x, stage.y, depth);
+        itachi.group.quaternion.copy(p.quat);
+        itachi.group.scale.setScalar(Math.max(0.01, stage.size * halfHeight(depth)));
+        itachi.update(time.value, sway, arrival);
     };
 
     const flags = new THREE.Group();
@@ -285,8 +283,8 @@ export default function createScene(canvas, { still, onReady }) {
         flock.material.uniforms.uSize.value = now.crows.z * (isNarrow() ? 0.55 : 1);
 
         const moving = progress < 1;
-        island.group.visible = path === '/about' || (moving && from.path === '/about');
-        if (island.group.visible) placeIsland();
+        itachi.group.visible = path === '/about' || (moving && from.path === '/about');
+        if (itachi.group.visible) placeItachi(path === '/about' ? e : 1 - e);
         home.visible = path === '/' || (moving && from.path === '/');
         flags.visible = path === '/experience' || (moving && from.path === '/experience');
         // Flags belong to the page, so they scroll away with it.
@@ -401,7 +399,6 @@ export default function createScene(canvas, { still, onReady }) {
             window.removeEventListener('scroll', redraw);
             document.removeEventListener('visibilitychange', visibility);
             flags.children.filter((c) => c.isLine).forEach((line) => line.geometry.dispose());
-            island.dispose();
             disposables.forEach((d) => d.dispose());
             renderer.dispose();
         },

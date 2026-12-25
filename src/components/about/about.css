@@ -1,6 +1,6 @@
 .about__container{
     display: grid;
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: 1fr 1.2fr;
     gap: clamp(1.5rem, 3vw, 3rem);
     align-items: center;
 }
@@ -39,21 +39,29 @@
 
 .about__stage{
     align-self: stretch;
-    min-height: 26rem;
+    min-height: 34rem;
 }
 
-[data-scene='off'] .about__stage{
+.about__stage img{
     display: none;
 }
 
-@media (max-width: 800px){
+[data-scene='off'] .about__stage img{
+    display: block;
+    height: 34rem;
+    margin-inline: auto;
+    mix-blend-mode: lighten;
+}
+
+@media (max-width: 900px){
     .about__container{
         grid-template-columns: 1fr;
         gap: 0;
     }
 
     .about__stage{
-        min-height: min(100vw, 30rem);
+        min-height: min(112vw, 36rem);
+        margin-top: 4rem;
     }
 }
 
