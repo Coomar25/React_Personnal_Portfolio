@@ -1,12 +1,14 @@
 import React from 'react'
 import './services.css'
+import PROFILE from '../../assets/portrait-profile.webp'
 
 function Services() {
     return (
         <section id='services'>
-            <div className="container">
+            <div className="container services__head">
                 <h2 className="page__title">Naruto Quotes</h2>
                 <p className="page__intro">What I learned from the anime called Naruto</p>
+                <img className="services__portrait" src={PROFILE} alt="Kumar Chaudhary in profile, looking up" />
             </div>
             <div className="container services__container">
 

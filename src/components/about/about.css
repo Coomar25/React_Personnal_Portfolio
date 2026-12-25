@@ -41,12 +41,38 @@
     perspective: 900px;
 }
 
-.about__photo img{
+.about__stack{
+    position: relative;
+    max-width: 30rem;
+    margin-inline: auto;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -9deg));
+    transform-style: preserve-3d;
+    transition: transform 300ms ease-out;
+}
+
+/* The red panel starts below the hair, so the head rises out of it */
+.about__stack::before{
+    content: '';
+    position: absolute;
+    inset: 13% 0 0;
+    background: #b5141c;
+}
+
+.about__shades{
+    position: relative;
     width: 100%;
     height: auto;
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -9deg));
-    box-shadow: 22px 26px 0 #b5141c;
-    transition: transform 300ms ease-out;
+    transform: translateZ(30px);
+}
+
+.about__bench{
+    position: absolute;
+    left: -9%;
+    bottom: -5%;
+    width: 38%;
+    height: auto;
+    border: 6px solid #fffaf1;
+    transform: translateZ(70px);
 }
 
 @media (max-width: 800px){
@@ -55,7 +81,7 @@
     }
 
     .about__photo{
-        padding-right: 22px;
+        padding: 0 4% 5% 9%;
     }
 }
 
