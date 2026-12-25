@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // Deploying creates this subdomain. Netlify forwards /api/contact here (see public/_redirects).
+  "routes": [
+    { "pattern": "contact-api.kumarchaudhary.com.np", "custom_domain": true }
+  ],
+  "vars": {
+    // Must be an address on a domain with Cloudflare Email Routing enabled.
+    "FROM_ADDRESS": "contact@kumarchaudhary.com.np",
+    // Must be a verified destination address in Cloudflare Email Routing.
+    "TO_ADDRESS": "kumarbhetwal25@gmail.com"
+  },
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "kumarbhetwal25@gmail.com" }
+  ],
+  // At most 5 messages a minute per calling IP. Visitors arrive through Netlify, so they can share one.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}
