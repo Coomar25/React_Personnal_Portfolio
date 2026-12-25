@@ -1,99 +1,52 @@
-.experience_container{
+#experience{
+    padding-top: 6rem;
+}
+
+.experience__sky{
+    min-height: calc(100vh - 6rem);
+    min-height: calc(100svh - 6rem);
+}
+
+[data-scene='off'] .experience__sky{
+    min-height: 0;
+    margin-bottom: 3rem;
+}
+
+#experience .page__title{
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+#experience .page__intro{
+    margin-top: 0.4rem;
+}
+
+.experience__container{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-   
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-top: 2rem;
 }
 
-
-
-.experience_container > div{
-    /* > div means it only apply for it's child div */
-    background: var(--color-bg-varient);
-    padding: 2.4rem 5rem;
-    border-radius: 3rem;
-
+.experience__container h3{
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    margin-bottom: 1rem;
 }
 
-.experience_container > div:hover{
-
-    background: transparent;
-    border-color: var(--color-primary-varient);
-    border: 1px solid var(--color-primary-varient);
-    cursor: default;
-    transition: var(--transition);
-
+.experience__container li{
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.15rem;
 }
 
-.experience_container >div h3{
-    text-align: center;
-    margin-bottom: 2rem;
-    color: darkgoldenrod;
-}
-
-.experience__content{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    /* gap: 4rem; */
-    row-gap: 2rem;
-    
-}
-
-.expereience__details{
-    display: flex;
-    gap: 1rem;
-}
-
-.expereience__details > div{
-    margin-top: -0.4rem;
-}
-
-@media screen and (max-width:1024px) {
-
-  .experience_container{
-    margin-top: -2rem;
-    grid-template-columns: 1fr;
-  }
-
-.experience__content{
-    margin-left: 9rem;
-    column-gap: 8rem;
-}
-    
-}
-
-@media screen and (max-width:600px) {
-
-
-    section{
-        width: var(--container-width-sm);
+@media (max-width: 640px){
+    .experience__container{
+        grid-template-columns: 1fr;
     }
-    .experience_container{
-        display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    
-    
-    }
-
-    .experience_container > div{
-        margin: 1rem;  
-        padding: 0.4rem;
-    }
-
-    .experience__content{
-        margin-left: 0.4rem;
-        column-gap: 3rem;
-    }
-    
 }
 
-@media screen (max-width:290px) {
-
-
-     .experience_container > div{
-        
-        margin: 0.6rem;  
-    
+/* Leave the short screen of a phone on its side to the flags */
+@media (max-height: 520px){
+    #experience .page__intro{
+        display: none;
     }
 }
