@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useLayoutEffect } from 'react'
 import Header from './components/header/Header'
 import Nav from './components/nav/Nav'
 import About from './components/about/About'
@@ -7,16 +7,33 @@ import Services from './components/services/Services'
 import Portfolio from './components/portfolio/Portfolio'
 import Testimonials from './components/testimonials/Testimonials'
 import Contact from './components/contact/Contact'
+import Footer from './components/footer/Footer'
+import Scene from './scene/Scene'
+import { findPage } from './data/site'
 
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 
+const Site = () => {
+    const { pathname } = useLocation();
+    const page = findPage(pathname);
 
+    useLayoutEffect(() => {
+        document.documentElement.dataset.tone = page.tone;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }, [page]);
 
-const App = () => {
+    useEffect(() => {
+        document.title = page.path === '/' ? 'Kumar Chaudhary, web developer' : `${page.label} | Kumar Chaudhary`;
+    }, [page]);
+
+    // Home fills one screen, and Contact brings its own footer.
+    const showFooter = page.path !== '/' && page.path !== '/contact';
+
     return (
         <>
-            <Router>
-                <Nav />
+            <Scene pathname={pathname} />
+            <Nav />
+            <main key={page.path} className="page">
                 <Routes>
                     <Route path='/' element={<Header />} />
                     <Route path='/about' element={<About />} />
@@ -26,26 +43,16 @@ const App = () => {
                     <Route path='/testimonials' element={<Testimonials />} />
                     <Route path='/contact' element={<Contact />} />
                 </Routes>
-
-            </Router>
-
-            {/* <Header />
-            <About />
-            <Experience />
-            <Services />
-            <Portfolio />
-            <Testimonials />
-            <Contact />
-            <Footer /> */}
-
+            </main>
+            {showFooter && <Footer />}
         </>
     )
 }
 
+const App = () => (
+    <Router>
+        <Site />
+    </Router>
+)
+
 export default App
-
-
-
-// reaact functiional component rafce
-
-

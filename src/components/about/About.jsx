@@ -1,63 +1,55 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import './about.css'
-import ME from '../../assets/cooMe-about.jpg'
-import { RiFileWordFill } from 'react-icons/ri'
-import { FaUserInjured } from 'react-icons/fa'
-import { GoProject } from 'react-icons/go'
+import ME from '../../assets/portrait-about.webp'
 import { Link } from 'react-router-dom'
 
 const About = () => {
+    const photo = useRef(null);
+
+    const tilt = (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const box = e.currentTarget.getBoundingClientRect();
+        photo.current.style.setProperty('--ry', `${((e.clientX - box.left) / box.width - 0.5) * 16}deg`);
+        photo.current.style.setProperty('--rx', `${(0.5 - (e.clientY - box.top) / box.height) * 12}deg`);
+    };
+    const settle = () => {
+        photo.current.style.removeProperty('--ry');
+        photo.current.style.removeProperty('--rx');
+    };
+
     return (
         <section id='about'>
+            <div className="container about__container">
+                <div className="about__content">
+                    <h2 className="page__title">About Me</h2>
+                    <p className="about__quote">"True Change cannot be made if it is bound by laws and limitations, predictions and imagination."</p>
 
-            <h5>"True Change cannot be made if it is bound by laws and limitations, predictions and imagination."</h5>
-            <h2>About Me</h2>
+                    <dl className="about__facts">
+                        <div>
+                            <dt>Field</dt>
+                            <dd>Software Engineer</dd>
+                        </div>
+                        <div>
+                            <dt>Experience</dt>
+                            <dd><Link to="/experience">See my skills</Link></dd>
+                        </div>
+                        <div>
+                            <dt>Projects</dt>
+                            <dd><a href="https://github.com/Coomar25">Visit GitHub</a></dd>
+                        </div>
+                    </dl>
 
-            <div className="container about_container">
-
-                <div className="about_me">
-                    <div className="about_me_image">
-                        <img src={ME} alt="" />
-                    </div>
+                    <h3>An Illusion</h3>
+                    <p>"Knowledge and awareness are vague, and perhaps better called illusions. Everyone lives within their own subjective interpretation."</p>
+                    <Link to='/experience' className='btn btn-primary'>Learn More</Link>
                 </div>
 
-
-                <div className="about_content">
-                    <div className="about_cards">
-                        <article className="about_card">
-                            <RiFileWordFill className='about_icon' />
-                            <h5>Experience</h5>
-                            <small>
-                                <a href="https://github.com/Coomar25"> Visit GitHub</a></small>
-                        </article>
-
-                        <article className="about_card">
-                            <FaUserInjured className='about_icon' />
-                            <h5>Field</h5>
-                            <small>Software Engineer</small>
-                        </article>
-
-                        <article className="about_card">
-                            <GoProject className='about_icon' />
-                            <h5> Projects</h5>
-                            <small>
-                                <a href="https://github.com/Coomar25"> Visit GitHub</a></small>
-                        </article>
-                    </div>
-                    <h1>An Illusion</h1>
-                    <p>"Knowledge and awareness are vague, and perhaps better called illusions. Everyone lives within their own subjective interpretation." </p>
-                    <Link to='/experience'> <button className='btn btn-primary'>Learn More</button></Link>
+                <div className="about__photo" onPointerMove={tilt} onPointerLeave={settle}>
+                    <img ref={photo} src={ME} width="1032" height="1200" alt="Kumar Chaudhary sitting on a green bench in front of a field" />
                 </div>
-
-
             </div>
-
         </section>
     )
 }
 
 export default About
-
-
-
-

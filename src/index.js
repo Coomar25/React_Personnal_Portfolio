@@ -1,8 +1,10 @@
 import React from 'react';
-import ReactDom from 'react-dom';
+import { createRoot } from 'react-dom/client';
+import '@fontsource/eczar/500';
+import '@fontsource/eczar/700';
+import '@fontsource/mukta/400';
+import '@fontsource/mukta/600';
 import App from './App';
 import './style.css'
 
-
-ReactDom.render(<App />, document.querySelector("#root"));
-
+createRoot(document.querySelector("#root")).render(<App />);

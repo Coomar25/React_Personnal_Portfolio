@@ -1,46 +1,77 @@
-nav{
-    background: rgba(0,0,0,0.4);
-    width: 700px;
-    display: block;
-    /* padding: 0.7rem 1.6rem; */
-    padding: 0.3rem 0rem ;
+.nav{
     position: fixed;
-    bottom: 0.4rem;
-    left: 50%;
-    transform: translateX(-50%);
+    inset: 0 0 auto;
+    z-index: 10;
     display: flex;
-    gap: 1.8rem;
-    border-radius: 2.8rem;
-    backdrop-filter: blur(15px);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem var(--gutter) 1rem;
+    background: linear-gradient(var(--sky-top) 72%, transparent);
 }
 
-nav a{
-    /* background: transparent; */
-    padding: 0.9rem;
+.nav a{
+    text-decoration: none;
+}
+
+.nav__logo{
+    position: relative;
+    z-index: 1;
+    font: 700 1.5rem/44px var(--display);
+}
+
+.nav__links{
     display: flex;
-    color: var(--color-light);
-    font-size: 1.2rem;
+    gap: clamp(1rem, 2.2vw, 2rem);
 }
 
-nav a:hover{
-    background-color: rgba(0,0,0,0.3);
-    border-radius: 2.8rem;
+.nav__links a{
+    display: block;
+    line-height: 44px;
+    font-weight: 600;
+    text-decoration: underline transparent 2px;
+    transition: text-decoration-color var(--transition);
 }
 
-nav a.active{
-    background: var(--color-bg);
-    color: var(--color-white);
-    border-radius: 2.8rem;
+.nav__links a:hover,
+.nav__links a.active{
+    text-decoration-color: currentColor;
 }
 
+.nav__toggle{
+    display: none;
+}
 
-@media screen and (max-width:415px){
-    nav{
-        width: 325px;
-        gap: 1rem;
+@media (max-width: 860px){
+    .nav__toggle{
+        position: relative;
+        z-index: 1;
+        display: block;
+        min-width: 44px;
+        min-height: 44px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: 600 1.0625rem var(--body);
+        cursor: pointer;
     }
 
-    nav a{ 
-        padding: 0.2rem;
+    .nav__links{
+        position: fixed;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.25rem;
+        padding: 5rem var(--gutter) 2rem;
+        background: var(--sky-top);
+        overflow-y: auto;
+    }
+
+    .nav--open .nav__links{
+        display: flex;
+    }
+
+    .nav__links a{
+        font: 700 clamp(1.8rem, 6.4vh, 2.8rem)/1.35 var(--display);
     }
 }
